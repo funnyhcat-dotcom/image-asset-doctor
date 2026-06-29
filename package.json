@@ -1,0 +1,16 @@
+{
+  "name": "image-asset-doctor",
+  "version": "0.1.0",
+  "description": "Audit static sites for image asset hygiene: oversized files, missing width/height, lazy loading, modern formats, duplicate assets, and unreferenced images.",
+  "type": "module",
+  "bin": { "image-asset-doctor": "./bin/image-asset-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/image-asset-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/image-asset-doctor.js examples/bad --fail-on-error >/tmp/image-asset-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["images", "performance", "webp", "lazy-loading", "html", "frontend", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
